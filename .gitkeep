@@ -1,0 +1,3 @@
+New-Item data/raw/.gitkeep -ItemType File -Force
+New-Item data/processed/.gitkeep -ItemType File -Force
+New-Item models/.gitkeep -ItemType File -Force
