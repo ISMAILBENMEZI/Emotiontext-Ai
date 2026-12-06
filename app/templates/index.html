@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>EmotionText AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .robot-aura {
+        background: radial-gradient(
+          circle,
+          rgba(45, 224, 195, 0.16) 0%,
+          rgba(45, 224, 195, 0.05) 48%,
+          transparent 72%
+        );
+        filter: blur(8px);
+        animation: robot-aura-pulse 3.2s ease-in-out infinite;
+      }
+      .robot-orbit {
+        animation: robot-orbit-pulse 4s ease-in-out infinite;
+      }
+      .robot-orbit-delayed {
+        animation-delay: -2s;
+        transform: scale(0.94);
+      }
+      @keyframes robot-aura-pulse {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(0.94);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+      @keyframes robot-orbit-pulse {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.98);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.04);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .robot-aura,
+        .robot-orbit {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-[#0B1220] text-slate-100">
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute -top-40 -right-40 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-0 -left-40 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl"
+      ></div>
+    </div>
+
+    <main class="relative max-w-7xl mx-auto px-6 py-8">
+      <nav class="flex items-center justify-between mb-16">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-11 h-11 rounded-xl bg-teal-400 flex items-center justify-center text-2xl"
+          >
+            ✦
+          </div>
+
+          <div>
+            <h1 class="text-xl font-bold tracking-tight">
+              EmotionText <span class="text-teal-400">AI</span>
+            </h1>
+            <p class="text-xs text-slate-400">
+              Understand emotions through text
+            </p>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-sm text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          AI Emotion Analyzer
+        </div>
+      </nav>
+
+      <section class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <span
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-400/10 text-teal-300 text-sm mb-6"
+          >
+            <span>✦</span>
+            Intelligent Emotion Analysis
+          </span>
+
+          <h2 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+            Every message
+            <span class="text-teal-400">has a feeling.</span>
+          </h2>
+
+          <p class="text-slate-400 text-lg leading-relaxed max-w-xl mb-10">
+            Discover the emotions hidden in your words. Enter a message and let
+            AI understand how it feels.
+          </p>
+
+          <form
+            id="emotion-form"
+            class="bg-[#151F30] border border-slate-700/70 rounded-3xl p-6 shadow-2xl"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <label for="emotion-text" class="font-semibold">
+                Your message
+              </label>
+
+              <span class="text-xs text-slate-500">English</span>
+            </div>
+
+            <textarea
+              id="emotion-text"
+              rows="5"
+              placeholder="Write something about how you feel..."
+              class="w-full resize-none bg-[#0B1220] border border-slate-700 rounded-2xl p-5 text-slate-100 placeholder:text-slate-500 outline-none focus:border-teal-400 transition-colors"
+            ></textarea>
+
+            <div
+              class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-5"
+            >
+              <p class="text-xs text-slate-500">
+                Six emotions · AI-powered prediction
+              </p>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-8 py-3 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#0B1220] font-bold transition-all duration-300 hover:scale-105"
+              >
+                Analyze Emotion <span class="ml-2">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="relative">
+          <div
+            class="relative overflow-hidden bg-gradient-to-br from-[#102C30] via-[#12363A] to-[#0B2029] border border-teal-400/20 text-white rounded-[2rem] p-8 md:p-10 min-h-[460px] flex flex-col items-center justify-center shadow-2xl shadow-teal-950/30"
+          >
+            <div
+              class="absolute w-72 h-72 bg-teal-400/10 rounded-full blur-3xl"
+            ></div>
+
+            <div
+              class="relative z-10 w-full flex justify-between items-center mb-8"
+            >
+              <span
+                class="text-sm font-semibold tracking-widest text-teal-200/70"
+              >
+                EMOTION SPACE
+              </span>
+
+              <span
+                class="text-xs px-3 py-1.5 rounded-full bg-teal-300/10 border border-teal-300/20 text-teal-200"
+              >
+                Live analysis
+              </span>
+            </div>
+
+            <div
+              id="emotion-mascot"
+              class="relative z-10 w-72 h-72 flex items-center justify-center mb-3"
+            >
+              <div class="robot-aura absolute inset-2 rounded-full"></div>
+              <div
+                class="robot-orbit absolute inset-0 rounded-full border border-teal-200/10"
+              ></div>
+              <div
+                class="robot-orbit robot-orbit-delayed absolute inset-5 rounded-full border border-teal-200/10"
+              ></div>
+
+              <svg
+                id="mascot-svg"
+                viewBox="0 0 280 280"
+                class="relative w-full h-full overflow-visible"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="EmotionText AI expressive robot"
+              >
+                <defs>
+                  <linearGradient id="orb-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#D5FFF5" />
+                    <stop offset="35%" stop-color="#65E8D0" />
+                    <stop offset="72%" stop-color="#159D91" />
+                    <stop offset="100%" stop-color="#075B62" />
+                  </linearGradient>
+                  <linearGradient
+                    id="robot-metal"
+                    x1="0"
+                    y1="0"
+                    x2="0.9"
+                    y2="1"
+                  >
+                    <stop offset="0%" stop-color="#E7FFFA" />
+                    <stop offset="28%" stop-color="#83DCCF" />
+                    <stop offset="70%" stop-color="#287F80" />
+                    <stop offset="100%" stop-color="#123D4A" />
+                  </linearGradient>
+                  <linearGradient id="robot-dark" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#173B48" />
+                    <stop offset="100%" stop-color="#071923" />
+                  </linearGradient>
+                  <radialGradient id="robot-screen-glow">
+                    <stop offset="0%" stop-color="#64FFE1" stop-opacity=".28" />
+                    <stop offset="100%" stop-color="#64FFE1" stop-opacity="0" />
+                  </radialGradient>
+                  <filter
+                    id="robot-shadow"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
+                    <feGaussianBlur stdDeviation="9" />
+                  </filter>
+                  <filter
+                    id="robot-eye-glow"
+                    x="-100%"
+                    y="-100%"
+                    width="300%"
+                    height="300%"
+                  >
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <ellipse
+                  cx="140"
+                  cy="244"
+                  rx="77"
+                  ry="15"
+                  fill="#35DCC0"
+                  opacity=".13"
+                  filter="url(#robot-shadow)"
+                />
+                <circle
+                  cx="140"
+                  cy="132"
+                  r="112"
+                  fill="url(#robot-screen-glow)"
+                />
+
+                <g id="robot-antenna">
+                  <path
+                    d="M140 35 V18"
+                    stroke="#75E8D5"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M140 35 V18"
+                    stroke="#D9FFF8"
+                    stroke-opacity=".65"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="140"
+                    cy="13"
+                    r="9"
+                    fill="#1B7778"
+                    stroke="#A8FFF0"
+                    stroke-width="2"
+                  />
+                  <circle cx="140" cy="13" r="3.5" fill="#D8FFF5" />
+                </g>
+
+                <g id="robot-side-modules">
+                  <path
+                    d="M43 102 Q25 100 25 119 V155 Q25 174 44 173 L55 166 V109 Z"
+                    fill="url(#robot-dark)"
+                    stroke="#6DE2D0"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M237 102 Q255 100 255 119 V155 Q255 174 236 173 L225 166 V109 Z"
+                    fill="url(#robot-dark)"
+                    stroke="#6DE2D0"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="31"
+                    y="121"
+                    width="9"
+                    height="31"
+                    rx="4.5"
+                    fill="#55DCC4"
+                    opacity=".9"
+                  />
+                  <rect
+                    x="240"
+                    y="121"
+                    width="9"
+                    height="31"
+                    rx="4.5"
+                    fill="#55DCC4"
+                    opacity=".9"
+                  />
+                  <circle cx="47" cy="137" r="3" fill="#D9FFF8" />
+                  <circle cx="233" cy="137" r="3" fill="#D9FFF8" />
+                </g>
+
+                <g id="mascot-body">
+                  <path
+                    d="M111 211 L108 232 Q140 247 172 232 L169 211"
+                    fill="url(#robot-dark)"
+                    stroke="#4CAFA5"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M78 238 Q140 215 202 238 L220 265 H60 Z"
+                    fill="url(#robot-metal)"
+                    stroke="#78E7D7"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M101 239 Q140 229 179 239"
+                    fill="none"
+                    stroke="#D6FFF7"
+                    stroke-opacity=".55"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="140"
+                    cy="250"
+                    r="5"
+                    fill="#0A5960"
+                    stroke="#A5FFF0"
+                    stroke-width="2"
+                  />
+
+                  <path
+                    d="M59 91 Q62 48 105 42 Q140 28 175 42 Q218 49 221 91
+                       L226 163 Q224 203 190 219 Q140 237 90 219
+                       Q56 204 54 163 Z"
+                    fill="url(#robot-metal)"
+                    stroke="#B5FFF1"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M75 84 Q83 55 112 52"
+                    fill="none"
+                    stroke="white"
+                    stroke-opacity=".45"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M205 88 Q214 111 211 139"
+                    fill="none"
+                    stroke="#D7FFF7"
+                    stroke-opacity=".28"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <path
+                    d="M72 91 Q75 75 94 73 H186 Q205 75 208 93
+                       L204 169 Q201 194 180 199 H100
+                       Q79 194 76 169 Z"
+                    fill="url(#robot-dark)"
+                    stroke="#0B5960"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M82 91 Q140 78 198 91"
+                    fill="none"
+                    stroke="#6CE8D2"
+                    stroke-opacity=".28"
+                    stroke-width="2"
+                  />
+                  <ellipse
+                    cx="140"
+                    cy="133"
+                    rx="76"
+                    ry="66"
+                    fill="#2DE0C3"
+                    opacity=".045"
+                  />
+
+                  <g id="mascot-eyes" filter="url(#robot-eye-glow)">
+                    <ellipse
+                      id="left-eye"
+                      cx="111"
+                      cy="125"
+                      rx="9"
+                      ry="13"
+                      fill="#A9FFF0"
+                    />
+                    <ellipse
+                      id="right-eye"
+                      cx="169"
+                      cy="125"
+                      rx="9"
+                      ry="13"
+                      fill="#A9FFF0"
+                    />
+                  </g>
+
+                  <g id="mascot-cheeks" opacity=".15">
+                    <ellipse cx="91" cy="151" rx="13" ry="6" fill="#FF8295" />
+                    <ellipse cx="189" cy="151" rx="13" ry="6" fill="#FF8295" />
+                  </g>
+
+                  <path
+                    id="mascot-mouth"
+                    d="M124 163 Q140 177 156 163"
+                    fill="none"
+                    stroke="#A9FFF0"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    filter="url(#robot-eye-glow)"
+                  />
+
+                  <path
+                    d="M111 204 Q140 214 169 204"
+                    fill="none"
+                    stroke="#D5FFF7"
+                    stroke-opacity=".45"
+                    stroke-width="2"
+                  />
+                  <circle cx="124" cy="216" r="2.5" fill="#C6FFF4" />
+                  <circle cx="140" cy="219" r="2.5" fill="#C6FFF4" />
+                  <circle cx="156" cy="216" r="2.5" fill="#C6FFF4" />
+
+                  <circle cx="67" cy="111" r="3" fill="#D9FFF8" opacity=".8" />
+                  <circle cx="213" cy="111" r="3" fill="#D9FFF8" opacity=".8" />
+                  <circle cx="67" cy="177" r="3" fill="#D9FFF8" opacity=".8" />
+                  <circle cx="213" cy="177" r="3" fill="#D9FFF8" opacity=".8" />
+                </g>
+
+                <g opacity=".9">
+                  <path
+                    d="M34 72 H49 M41.5 64.5 V79.5"
+                    stroke="#9AFFF0"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="238" cy="70" r="4" fill="#8AFFF0" />
+                  <path
+                    d="M226 204 L231 214 L241 219 L231 224 L226 234 L221 224 L211 219 L221 214 Z"
+                    fill="#8AFFF0"
+                    opacity=".65"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <div class="relative z-10 text-center">
+              <p
+                id="emotion-status"
+                class="text-sm font-medium text-teal-100/70 mb-3"
+              >
+                Ready to understand your emotions
+              </p>
+
+              <h3
+                id="emotion-result"
+                class="text-3xl font-bold capitalize text-white text-center"
+                hidden
+              ></h3>
+
+              <p
+                id="emotion-description"
+                class="text-center text-teal-100/60 mt-3 max-w-xs"
+              >
+                Your emotional result will appear here.
+              </p>
+
+              <div id="loading" hidden class="mt-6 text-teal-300 font-semibold">
+                Analyzing your message...
+              </div>
+
+              <div
+                id="error"
+                hidden
+                class="mt-6 text-red-300 text-sm text-center"
+              ></div>
+            </div>
+          </div>
+
+          <div
+            class="absolute -top-5 -right-5 w-14 h-14 rounded-2xl bg-teal-300/15 border border-teal-300/30 backdrop-blur-md flex items-center justify-center text-3xl text-teal-200 shadow-lg"
+          >
+            ✦
+          </div>
+
+          <div
+            class="absolute -bottom-5 -left-5 w-14 h-14 rounded-2xl bg-[#173D43] border border-teal-300/20 flex items-center justify-center text-2xl text-teal-200 shadow-lg"
+          >
+            ◈
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bg-[#151F30] border border-slate-700/70 rounded-3xl p-7 md:p-9 mb-10"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8"
+        >
+          <div>
+            <h3 class="text-xl font-bold">Emotion Breakdown</h3>
+            <p class="text-sm text-slate-400 mt-1">
+              Model confidence across the six emotions
+            </p>
+          </div>
+
+          <span
+            class="text-xs text-teal-300 bg-teal-400/10 px-3 py-2 rounded-lg"
+          >
+            Prediction probabilities
+          </span>
+        </div>
+
+        <div id="probabilities" class="grid md:grid-cols-2 gap-x-12 gap-y-6">
+          <p class="text-slate-500 text-sm col-span-full">
+            Your emotion probabilities will appear here after analysis.
+          </p>
+        </div>
+      </section>
+
+      <section class="mb-12">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-bold">Six human emotions</h3>
+          <p class="text-slate-400 mt-2">
+            Explore the emotions our model can recognize.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">😢</div>
+            <p class="font-semibold">Sadness</p>
+          </div>
+
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">😄</div>
+            <p class="font-semibold">Joy</p>
+          </div>
+
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">🥰</div>
+            <p class="font-semibold">Love</p>
+          </div>
+
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">😠</div>
+            <p class="font-semibold">Anger</p>
+          </div>
+
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">😨</div>
+            <p class="font-semibold">Fear</p>
+          </div>
+
+          <div
+            class="bg-[#151F30] border border-slate-700/70 rounded-2xl p-5 text-center hover:border-teal-400/60 transition"
+          >
+            <div class="text-4xl mb-3">😲</div>
+            <p class="font-semibold">Surprise</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="border-t border-slate-800 pt-7 pb-4 text-center">
+        <p class="text-sm text-slate-500">
+          EmotionText AI · Understand the feeling behind the words.
+        </p>
+      </footer>
+    </main>
+
+    <div
+      id="emoji-rain"
+      class="fixed inset-0 pointer-events-none overflow-hidden z-50"
+    ></div>
+
+    <script
+      type="module"
+      src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+  </body>
+</html>
